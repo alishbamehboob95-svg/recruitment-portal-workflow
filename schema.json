@@ -1,0 +1,17 @@
+{
+  "project": "Simulated Recruitment Portal",
+  "table_name": "applications",
+  "fields": [
+    { "name": "application_id", "type": "STRING", "primary_key": true, "required": true },
+    { "name": "role", "type": "ENUM", "allowed_values": ["requester", "agent", "owner"], "required": true },
+    { "name": "status", "type": "ENUM", "allowed_values": ["open", "pending", "closed"], "required": true },
+    { "name": "submitted_date", "type": "STRING", "required": true },
+    { "name": "reviewer_role", "type": "ENUM", "allowed_values": ["recruiter", "viewer"], "required": true }
+  ],
+  "transition_permissions": {
+    "requester_agent_owner": ["CREATE -> open", "WITHDRAW"],
+    "recruiter": ["open -> pending", "pending -> closed"],
+    "viewer": ["READ_ONLY (no status transitions allowed)"]
+  }
+}
+
